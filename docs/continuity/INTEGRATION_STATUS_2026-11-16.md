@@ -179,9 +179,9 @@ Foi implementada a transição de uma linhagem para uma espécie descendente no 
 
 Auditoria da retomada:
 
-- A branch `integration/dotnet-core-2026-11-16` continua apontando para `7d56caca58ea8181e56bbb9d07414abf7e3ea5a6`; não havia commits remotos posteriores na branch.
+- No início da auditoria, a branch `integration/dotnet-core-2026-11-16` apontava para `7d56caca58ea8181e56bbb9d07414abf7e3ea5a6`. O desenvolvimento desta continuidade foi publicado no commit `75ca2d16dc6f43dac357b30f5500aab3ab892c35`.
 - PR #1 permanece aberto, em rascunho e não mesclado.
-- O run CI `43940112825` do commit de referência continua com conclusão `success`, cobrindo 74 testes JavaScript. Esse resultado não cobre as alterações locais abaixo.
+- O run CI `47523692160` do commit `75ca2d16dc6f43dac357b30f5500aab3ab892c35` concluiu com `success`, executando as seis suítes Node.js, total de 78 testes JavaScript.
 - O workflow `.NET 8` existe, mas `engines/dotnet/ORIGENS.sln` não existe neste checkout; build e NUnit não foram executados.
 
 Avanço desta continuidade:
@@ -191,4 +191,5 @@ Avanço desta continuidade:
 - A alocação é proporcional à demanda agregada; a satisfação demográfica é o menor fator entre recursos essenciais positivos.
 - Regeneração, overflow descartado, demanda, disponibilidade, consumo, estoque final e satisfação são registrados. A compatibilidade escalar existente é mapeada a biomassa.
 - Foram adicionados quatro cenários à suíte multiespécie. A suíte completa local passou com 78 testes JavaScript: 3 Sprint 3B, 11 Population Dynamics, 17 Genetic Dynamics, 14 Lineage Dynamics, 15 Integrated Evolution e 18 Multi-Species Ecosystem.
-- Os testes locais passaram antes da publicação. A CI remota do commit atualizado deve ser consultada para confirmar o resultado do ambiente GitHub Actions.
+- Os testes locais e a CI remota passaram para o commit `75ca2d16dc6f43dac357b30f5500aab3ab892c35`. A validação cobre apenas as suítes JavaScript declaradas; não valida o núcleo .NET nem realismo científico.
+
