@@ -173,3 +173,22 @@ Foi implementada a transição de uma linhagem para uma espécie descendente no 
 - Contrato: `docs/architecture/POST_SPECIATION_PARTITION_V0.1.md`; decisão: ADR-012.
 - Limitações: partição independente por locus sem genótipos individuais, fase, ligação ou recombinação; sem múltiplos recursos, predação ou redes alimentares.
 - C#/.NET e NUnit continuam pendentes, conforme decisão anterior.
+
+
+## Continuidade técnica — Multi-Resource Environment v0.1 (2026-12-05)
+
+Auditoria da retomada:
+
+- A branch `integration/dotnet-core-2026-11-16` continua apontando para `7d56caca58ea8181e56bbb9d07414abf7e3ea5a6`; não havia commits remotos posteriores na branch.
+- PR #1 permanece aberto, em rascunho e não mesclado.
+- O run CI `43940112825` do commit de referência continua com conclusão `success`, cobrindo 74 testes JavaScript. Esse resultado não cobre as alterações locais abaixo.
+- O workflow `.NET 8` existe, mas `engines/dotnet/ORIGENS.sln` não existe neste checkout; build e NUnit não foram executados.
+
+Avanço desta continuidade:
+
+- O contrato multirrecursos e ADR-013 foram criados.
+- O ecossistema aceita estoques por habitat e recurso, demanda per capita por espécie e marcação de recurso essencial.
+- A alocação é proporcional à demanda agregada; a satisfação demográfica é o menor fator entre recursos essenciais positivos.
+- Regeneração, overflow descartado, demanda, disponibilidade, consumo, estoque final e satisfação são registrados. A compatibilidade escalar existente é mapeada a biomassa.
+- Foram adicionados quatro cenários à suíte multiespécie. A suíte completa local passou com 78 testes JavaScript: 3 Sprint 3B, 11 Population Dynamics, 17 Genetic Dynamics, 14 Lineage Dynamics, 15 Integrated Evolution e 18 Multi-Species Ecosystem.
+- Os testes locais passaram antes da publicação. A CI remota do commit atualizado deve ser consultada para confirmar o resultado do ambiente GitHub Actions.
