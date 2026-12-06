@@ -1,6 +1,6 @@
 # Multi-Resource Environment v0.1
 
-**Status:** implemented locally in the experimental JavaScript ecosystem; not yet merged or validated by remote CI. This is not the authoritative .NET engine or a scientifically calibrated ecological model.
+**Status:** implemented in the experimental JavaScript ecosystem on `integration/dotnet-core-2026-11-16`; remote Node.js CI passed with 78 tests on commit `57b16dc`. The change remains in an open draft PR and is not merged into `main`. This is not the authoritative .NET engine or a scientifically calibrated ecological model.
 
 ## Problem and scope
 
