@@ -1,6 +1,6 @@
 # ADR-013 — Multi-Resource Environment v0.1
 
-- **Status:** Accepted for the experimental JavaScript prototype; local implementation pending remote review and CI.
+- **Status:** Accepted for the experimental JavaScript prototype; implemented and covered by successful remote Node.js CI (78 tests) on commit `57b16dc`. The PR remains open and in draft; no merge is implied.
 - **Date:** 2026-12-05
 
 ## Context
