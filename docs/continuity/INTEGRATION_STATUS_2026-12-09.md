@@ -20,6 +20,8 @@ Documentação: DOTNET_CORE_RECONSTRUCTION_V0.1.md e ADR-014 em docs/architectur
 
 ## Validação
 
-O workflow existente .github/workflows/dotnet-ci.yml será acionado para a pasta nova e executará restore, build Release e NUnit. O SDK .NET 8 não está instalado no ambiente local. Resultados serão registrados somente após conclusão real da CI.
+- GitHub Actions [.NET 8 CI run 48412369599](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/48412369599), commit bcba9eb: restore e build Release passaram com 0 avisos e 0 erros; NUnit passou 12/12.
+- GitHub Actions [ORIGENS CI run 48412369691](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/48412369691), mesmo commit: seis suítes JavaScript concluíram com sucesso.
+- O SDK .NET 8 não está instalado no ambiente local; a validação .NET ocorreu no runner remoto. Esses resultados validam a base reconstruída, não compatibilidade com os fontes originais Stage 4.
 
 O ecossistema JavaScript permanece na branch de integração; não foi substituído. O PR #1 permanece em rascunho e não será mesclado sem autorização explícita.

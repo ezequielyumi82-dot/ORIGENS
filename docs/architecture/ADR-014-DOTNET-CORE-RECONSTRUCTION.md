@@ -19,7 +19,8 @@ Create a minimal .NET 8 solution under engines/dotnet/ using the seven project b
 
 ## Consequences
 
-- A buildable project structure can be validated and extended in the repository.
+- Restore and Release build passed with 0 warnings and 0 errors, and NUnit passed 12/12 cases on GitHub Actions run 48412369599 (commit bcba9eb). This validates the reconstructed baseline only; it does not prove parity with the missing original Stage 4 package.
+- A buildable project structure can be extended in the repository.
 - The recreated baseline may differ from the original Stage 4 contracts and requires review before it is treated as authoritative.
 - The resource module is a narrow contract-level port, not a calibrated ecological model.
 - Save migration, replay compatibility, scientific parameterization, and parity with the JavaScript genetics, lineage, and ecosystem modules remain future work.

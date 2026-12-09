@@ -24,4 +24,4 @@ Snapshot schema version 1 has no migration path yet. Random stream reproducibili
 
 ## Validation plan
 
-The .NET 8 workflow runs restore, Release build, and NUnit once this directory is committed. The local environment has no .NET SDK, so local build/test results are unavailable. Remote CI is the validation gate; no pass is claimed until the workflow completes successfully.
+The local environment has no .NET SDK, so local build/test results are unavailable. GitHub Actions run 48412369599 on commit bcba9eb completed restore and Release build with 0 warnings and 0 errors, then passed all 12 NUnit cases. This validates the reconstructed baseline on that runner; it does not establish compatibility with the unavailable original Stage 4 source.
