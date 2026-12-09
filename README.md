@@ -9,7 +9,7 @@ Este repositório passa a ser a referência central do projeto. A integração s
 | Componente | Local | Situação |
 |---|---|---|
 | Protótipo Alpha 0.1 / Sprint 3B | `ORIGENS-Alpha01-Sprint3B/origens-prototipo/` | Já versionado; preservado |
-| Núcleo C#/.NET 8 (Stage 4) | `engines/dotnet/` (fonte Stage 4 indisponível) | Integração pendente; o backup citado não está no checkout nem nas localizações examinadas nesta retomada |
+| Núcleo C#/.NET 8 reconstruído | `engines/dotnet/` | Baseline mínima criada com autorização do usuário; não equivale à fonte Stage 4 original e aguarda validação da CI |
 | Documentação científica e roadmap geológico | `gemini-code-1785857912392.md` | Preservada como referência estratégica; requer reconciliação com o plano de implementação |
 | CI automatizada | `.github/workflows/ci.yml` | Executa as seis suítes JavaScript do protótipo, população, genética, linhagens, evolução integrada e ecossistema multiespécie |
 | Dinâmica populacional experimental | `ORIGENS-Alpha01-Sprint3B/origens-prototipo/population-dynamics.js` | Modelo agregado isolado; não integrado à interface nem ao núcleo C# |
@@ -35,6 +35,10 @@ node multi-species-ecosystem.test.cjs
 
 Para explorar a interface, abra `index.html` em um navegador ou sirva a pasta por um servidor HTTP local. A página `tests.html` executa verificações adicionais no navegador.
 
+## Núcleo .NET reconstruído
+
+Foi criada uma baseline .NET 8 mínima, documentada em [DOTNET_CORE_RECONSTRUCTION_V0.1](docs/architecture/DOTNET_CORE_RECONSTRUCTION_V0.1.md) e [ADR-014](docs/architecture/ADR-014-DOTNET-CORE-RECONSTRUCTION.md). Ela não substitui o histórico do pacote Stage 4 ausente. Build e NUnit dependem do resultado atual do GitHub Actions.
+
 ## Arquitetura-alvo
 
 - **Clientes e protótipos:** interfaces web, desktop e, futuramente, mobile.
@@ -56,6 +60,8 @@ O protótipo web é uma referência funcional e histórica; não será confundid
 - [ADR-008 — Decisão do modelo genético](docs/architecture/ADR-008-GENETIC-DYNAMICS.md)
 - [Multi-Resource Environment v0.1](docs/architecture/MULTI_RESOURCE_ENVIRONMENT_V0.1.md)
 - [ADR-013 — Ambiente multirrecursos](docs/architecture/ADR-013-MULTI-RESOURCE-ENVIRONMENT.md)
+- [Reconstrução do núcleo .NET v0.1](docs/architecture/DOTNET_CORE_RECONSTRUCTION_V0.1.md)
+- [ADR-014 — Reconstrução do núcleo .NET](docs/architecture/ADR-014-DOTNET-CORE-RECONSTRUCTION.md)
 
 ## Princípios de desenvolvimento
 
