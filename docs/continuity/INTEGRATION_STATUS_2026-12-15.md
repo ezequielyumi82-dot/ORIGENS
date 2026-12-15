@@ -15,6 +15,10 @@ A implementação agora inclui no schema v2 o identificador do algoritmo RNG e s
 
 Decisão: ADR-015. A documentação de reconstrução v0.1 registra o formato e limitações.
 
-## Validação pendente
+## Validação concluída
 
-O commit deste incremento deve acionar restore, build Release, NUnit e CI JavaScript. Não declarar os novos resultados até que as execuções terminem. Não há migração de snapshots schema v1; ainda não havia snapshots publicados do núcleo reconstruído.
+- Commit de código: d8327a6.
+- [CI .NET 8 run 49615354540](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/49615354540): restore e build Release passaram com 0 avisos e 0 erros; NUnit passou 13/13.
+- O novo teste confirma que restaurar schema v2 e continuar a simulação produz o mesmo próximo estado que a execução contínua.
+- [ORIGENS CI run 49615354584](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/49615354584): suítes JavaScript passaram.
+- Schema v1 não tem migração; não havia snapshots publicados do núcleo reconstruído quando o formato foi alterado.

@@ -24,4 +24,4 @@ Snapshot schema version 2 stores the current random algorithm ID and four-word c
 
 ## Validation plan
 
-The local environment has no .NET SDK, so local build/test results are unavailable. GitHub Actions run 48412369599 on commit bcba9eb completed restore and Release build with 0 warnings and 0 errors, then passed all 12 NUnit cases. This validates the reconstructed baseline on that runner; it does not establish compatibility with the unavailable original Stage 4 source.
+The local environment has no .NET SDK, so local build/test results are unavailable. GitHub Actions run 49615354540 on commit d8327a6 completed restore and Release build with 0 warnings and 0 errors, then passed all 13 NUnit cases. The tests include restoring a snapshot and verifying the next tick matches uninterrupted execution. This validates the reconstructed baseline on that runner; it does not establish compatibility with the unavailable original Stage 4 source.
