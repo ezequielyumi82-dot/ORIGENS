@@ -41,7 +41,9 @@ var resourceResult = MultiResourceEnvironment.AllocateTick(
         })
     });
 
-var snapshot = SnapshotSerializer.Serialize("reconstruction-smoke", runner.Tick, seed, runner.State);
+var snapshot = SnapshotSerializer.Serialize(
+    "reconstruction-smoke", runner.Tick, seed, runner.RandomAlgorithmId,
+    runner.CaptureRandomState(), runner.State);
 Console.WriteLine("ORIGENS .NET 8 — reconstructed kernel smoke run");
 Console.WriteLine($"tick={runner.Tick}; sample={runner.State.Sample}");
 Console.WriteLine($"resource_satisfaction={resourceResult.SatisfactionByConsumer["demo-consumer"]:F3}");

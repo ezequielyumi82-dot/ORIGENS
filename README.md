@@ -17,7 +17,7 @@ Este repositório passa a ser a referência central do projeto. A integração s
 | Ambiente multirrecursos v0.1 | Mesmo módulo; contrato em `docs/architecture/MULTI_RESOURCE_ENVIRONMENT_V0.1.md` | Implementado na branch de integração; CI JavaScript aprovada; sem calibração científica ou paridade .NET validada |
 | Dinâmica genética experimental | `ORIGENS-Alpha01-Sprint3B/origens-prototipo/genetic-dynamics.js` | Mutação, seleção alélica, deriva e fluxo gênico; adaptador experimental com a ecologia; não integrado ao núcleo C# |
 
-> **Integridade do estado:** o dossiê histórico descreve uma solução C# Stage 4 com 7 projetos e NUnit, mas os arquivos originais não estão disponíveis neste checkout nem nas localizações examinadas nesta retomada. A integração, o build e os testes NUnit continuam pendentes; não recriar a solução por suposição.
+> **Integridade do estado:** os fontes originais Stage 4 não foram encontrados. Com autorização do usuário, uma nova baseline .NET 8 foi reconstruída em engines/dotnet/ e passou restore, build Release e 12 testes NUnit no GitHub Actions. Ela não é apresentada como recuperação nem como equivalente aos arquivos originais.
 
 ## Executar o protótipo web
 
@@ -62,6 +62,7 @@ O protótipo web é uma referência funcional e histórica; não será confundid
 - [ADR-013 — Ambiente multirrecursos](docs/architecture/ADR-013-MULTI-RESOURCE-ENVIRONMENT.md)
 - [Reconstrução do núcleo .NET v0.1](docs/architecture/DOTNET_CORE_RECONSTRUCTION_V0.1.md)
 - [ADR-014 — Reconstrução do núcleo .NET](docs/architecture/ADR-014-DOTNET-CORE-RECONSTRUCTION.md)
+- [ADR-015 — Checkpoints determinísticos de snapshot](docs/architecture/ADR-015-DETERMINISTIC-SNAPSHOT-CHECKPOINTS.md)
 
 ## Princípios de desenvolvimento
 

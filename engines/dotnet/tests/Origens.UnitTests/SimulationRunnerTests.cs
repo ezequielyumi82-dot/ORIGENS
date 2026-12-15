@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using Origens.Abstractions;
 using Origens.Core;
+using Origens.Persistence;
 
 namespace Origens.UnitTests;
 
@@ -36,6 +37,33 @@ public sealed class SimulationRunnerTests
     {
         var systems = new ISimulationSystem<int>[] { new ConstantSystem("same"), new ConstantSystem("same") };
         Assert.Throws<ArgumentException>(() => new SimulationRunner<int>(0, 1, systems));
+    }
+
+    [Test]
+    public void SnapshotCheckpointResumesTheSameNextTick()
+    {
+        var systems = new ISimulationSystem<ulong>[] { new RandomValueSystem() };
+        var uninterrupted = new SimulationRunner<ulong>(0, 99, systems);
+        uninterrupted.Advance();
+        var bytes = SnapshotSerializer.Serialize(
+            "replay-test", uninterrupted.Tick, 99, uninterrupted.RandomAlgorithmId,
+            uninterrupted.CaptureRandomState(), uninterrupted.State);
+        var snapshot = SnapshotSerializer.Deserialize<ulong>(bytes);
+        var resumed = new SimulationRunner<ulong>(
+            snapshot.State, snapshot.Seed, systems, snapshot.Tick,
+            snapshot.RandomAlgorithmId, snapshot.RandomCheckpoint);
+
+        var expected = uninterrupted.Advance();
+        var actual = resumed.Advance();
+        Assert.That(actual, Is.EqualTo(expected));
+        Assert.That(resumed.Tick, Is.EqualTo(uninterrupted.Tick));
+    }
+
+    private sealed class RandomValueSystem : ISimulationSystem<ulong>
+    {
+        public string Id => "test.random-value";
+        public int Order => 0;
+        public ulong Step(ulong state, SimulationContext context) => context.Random.NextUInt64();
     }
 
     private sealed record TraceState(string Trace);

@@ -12,7 +12,13 @@ public sealed class SimulationRunner<TState> where TState : notnull
     private readonly IReadOnlyList<ISimulationSystem<TState>> _systems;
     private readonly ICheckpointableRandomSource _random;
 
-    public SimulationRunner(TState initialState, ulong seed, IEnumerable<ISimulationSystem<TState>> systems)
+    public SimulationRunner(
+        TState initialState,
+        ulong seed,
+        IEnumerable<ISimulationSystem<TState>> systems,
+        ulong initialTick = 0,
+        string? randomAlgorithmId = null,
+        RandomCheckpoint? randomCheckpoint = null)
     {
         ArgumentNullException.ThrowIfNull(initialState);
         ArgumentNullException.ThrowIfNull(systems);
@@ -28,11 +34,27 @@ public sealed class SimulationRunner<TState> where TState : notnull
         _systems = Array.AsReadOnly(systemArray.OrderBy(system => system.Order)
             .ThenBy(system => system.Id, StringComparer.Ordinal).ToArray());
         _random = new DeterministicRandom(seed);
+        if (randomAlgorithmId is not null
+            && !StringComparer.Ordinal.Equals(randomAlgorithmId, _random.AlgorithmId))
+        {
+            throw new ArgumentException(
+                $"Checkpoint algorithm {randomAlgorithmId} is not supported by this runner.", nameof(randomAlgorithmId));
+        }
+
+        if (randomCheckpoint is not null)
+        {
+            if (randomAlgorithmId is null)
+                throw new ArgumentException("A random algorithm ID is required with a checkpoint.", nameof(randomAlgorithmId));
+            _random.Restore(randomCheckpoint.Value);
+        }
+
+        Tick = initialTick;
         State = initialState;
     }
 
     public ulong Tick { get; private set; }
     public TState State { get; private set; }
+    public string RandomAlgorithmId => _random.AlgorithmId;
     public RandomCheckpoint CaptureRandomState() => _random.Capture();
 
     public TState Advance()

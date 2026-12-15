@@ -10,6 +10,7 @@ public readonly record struct RandomCheckpoint(ulong S0, ulong S1, ulong S2, ulo
 
 public interface ICheckpointableRandomSource : IRandomSource
 {
+    string AlgorithmId { get; }
     RandomCheckpoint Capture();
     void Restore(RandomCheckpoint checkpoint);
 }

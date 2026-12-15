@@ -8,6 +8,9 @@ namespace Origens.Determinism;
 /// </summary>
 public sealed class DeterministicRandom : ICheckpointableRandomSource
 {
+    public const string CurrentAlgorithmId = "xoshiro256starstar-splitmix64-v1";
+    public string AlgorithmId => CurrentAlgorithmId;
+
     private ulong _s0;
     private ulong _s1;
     private ulong _s2;

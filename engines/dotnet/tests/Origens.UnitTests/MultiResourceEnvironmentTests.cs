@@ -13,13 +13,13 @@ public sealed class MultiResourceEnvironmentTests
             new[] { new ResourceStock("water", 4, 10, 0, "L") },
             new[]
             {
-                new ResourceConsumer("specialist", 2, new[] { new ResourceDemand("water", 1) }),
-                new ResourceConsumer("generalist", 2, new[] { new ResourceDemand("water", 1) })
+                new ResourceConsumer("specialist", 3, new[] { new ResourceDemand("water", 1) }),
+                new ResourceConsumer("generalist", 3, new[] { new ResourceDemand("water", 1) })
             });
-        Assert.That(result.Balances["water"].TotalDemand, Is.EqualTo(4));
+        Assert.That(result.Balances["water"].TotalDemand, Is.EqualTo(6));
         Assert.That(result.Balances["water"].Consumed, Is.EqualTo(4));
-        Assert.That(result.SatisfactionByConsumer["specialist"], Is.EqualTo(1));
-        Assert.That(result.SatisfactionByConsumer["generalist"], Is.EqualTo(1));
+        Assert.That(result.SatisfactionByConsumer["specialist"], Is.EqualTo(2.0 / 3.0));
+        Assert.That(result.SatisfactionByConsumer["generalist"], Is.EqualTo(2.0 / 3.0));
         Assert.That(result.FinalStocks["water"].Stock, Is.EqualTo(0));
     }
 
