@@ -14,3 +14,9 @@ O registro de linhagens schema 1 mantém identidades, ancestralidade e extinçõ
 - Implementar divisão explícita de linhagens e partição populacional e genética.
 - Avaliar migração, especiação, paridade com o protótipo e replay multiplataforma.
 - Calibrar as hipóteses demográficas e manter o PR em rascunho até autorização de merge.
+
+## Validação
+
+- [CI .NET 8](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/50898538513) aprovou restore, build Release com 0 avisos e 0 erros e 27 testes NUnit.
+- [CI JavaScript](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/50898538458) concluiu com sucesso.
+- A validação .NET ocorreu no GitHub Actions.
