@@ -9,7 +9,7 @@ Este repositório passa a ser a referência central do projeto. A integração s
 | Componente | Local | Situação |
 |---|---|---|
 | Protótipo Alpha 0.1 / Sprint 3B | `ORIGENS-Alpha01-Sprint3B/origens-prototipo/` | Já versionado; preservado |
-| Núcleo C#/.NET 8 reconstruído | `engines/dotnet/` | Baseline mínima criada com autorização do usuário; não equivale à fonte Stage 4 original; restore, build Release e 13 testes NUnit passaram na CI |
+| Núcleo C#/.NET 8 reconstruído | `engines/dotnet/` | Baseline mínima criada com autorização do usuário; não equivale à fonte Stage 4 original; restore, build Release e 20 testes NUnit passaram na CI |
 | Documentação científica e roadmap geológico | `gemini-code-1785857912392.md` | Preservada como referência estratégica; requer reconciliação com o plano de implementação |
 | CI automatizada | `.github/workflows/ci.yml` | Executa as seis suítes JavaScript do protótipo, população, genética, linhagens, evolução integrada e ecossistema multiespécie |
 | Dinâmica populacional experimental | `ORIGENS-Alpha01-Sprint3B/origens-prototipo/population-dynamics.js` | Modelo agregado isolado; não integrado à interface nem ao núcleo C# |
@@ -17,7 +17,7 @@ Este repositório passa a ser a referência central do projeto. A integração s
 | Ambiente multirrecursos v0.1 | Mesmo módulo; contrato em `docs/architecture/MULTI_RESOURCE_ENVIRONMENT_V0.1.md` | Implementado na branch de integração; CI JavaScript aprovada; sem calibração científica ou paridade .NET validada |
 | Dinâmica genética experimental | `ORIGENS-Alpha01-Sprint3B/origens-prototipo/genetic-dynamics.js` | Mutação, seleção alélica, deriva e fluxo gênico; adaptador experimental com a ecologia; não integrado ao núcleo C# |
 
-> **Integridade do estado:** os fontes originais Stage 4 não foram encontrados. Com autorização do usuário, uma nova baseline .NET 8 foi reconstruída em engines/dotnet/ e passou restore, build Release e 13 testes NUnit no GitHub Actions. Ela não é apresentada como recuperação nem como equivalente aos arquivos originais.
+> **Integridade do estado:** os fontes originais Stage 4 não foram encontrados. Com autorização do usuário, uma nova baseline .NET 8 foi reconstruída em engines/dotnet/ e passou restore, build Release e 20 testes NUnit no GitHub Actions. Ela não é apresentada como recuperação nem como equivalente aos arquivos originais.
 
 ## Executar o protótipo web
 
@@ -38,6 +38,10 @@ Para explorar a interface, abra `index.html` em um navegador ou sirva a pasta po
 ## Núcleo .NET reconstruído
 
 Foi criada uma baseline .NET 8 mínima, documentada em [DOTNET_CORE_RECONSTRUCTION_V0.1](docs/architecture/DOTNET_CORE_RECONSTRUCTION_V0.1.md) e [ADR-014](docs/architecture/ADR-014-DOTNET-CORE-RECONSTRUCTION.md). Ela não substitui o histórico do pacote Stage 4 ausente. Restore, build Release e NUnit passaram na CI .NET 8 (run 48412369599: 12/12 testes). A base continua identificada como reconstrução, não como recuperação dos fontes originais.
+
+## Populações no núcleo .NET
+
+O sistema EcosystemPopulationSystem integra populações por habitat aos estoques compartilhados. O contrato e os limites estão em [Dinâmica populacional multiespécie .NET](docs/architecture/DOTNET_ECOSYSTEM_POPULATION_V0.1.md). Genética e linhagens permanecem no protótipo JavaScript.
 
 ## Arquitetura-alvo
 
