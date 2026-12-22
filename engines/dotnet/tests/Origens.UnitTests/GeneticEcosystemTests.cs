@@ -188,4 +188,94 @@ public sealed class GeneticEcosystemTests
         Assert.That(next.Genetics.Pools.Single().Habitats.SelectMany(h => h.Loci)
             .SelectMany(l => l.Alleles).Select(a => a.Copies), Is.All.EqualTo(0L));
     }
+
+    private static GeneticEcosystemState WithMigration(GeneticEcosystemState state) => state with
+    {
+        PendingMigrations = new[] { new MigrationRequest("a", "north", "south", 2) }
+    };
+
+    [Test]
+    public void MigrationConservesIndividualsAllelesAndResources()
+    {
+        var baseline = Runner(Example()).Advance();
+        var moved = Runner(WithMigration(Example())).Advance();
+        var pool = moved.Genetics.Pools.Single();
+        Assert.That(pool.Habitats.Single(h => h.HabitatId == "north").Population, Is.EqualTo(4));
+        Assert.That(pool.Habitats.Single(h => h.HabitatId == "south").Population, Is.EqualTo(5));
+        Assert.That(moved.Migrations, Is.EqualTo(new[] { new MigrationRecord(1, "a", "north", "south", 2) }));
+        Assert.That(moved.PendingMigrations, Is.Empty);
+        foreach (var allele in new[] { "A", "B" })
+        {
+            long Total(GeneticEcosystemState state) => state.Genetics.Pools.Single().Habitats
+                .SelectMany(h => h.Loci.Single().Alleles).Where(a => a.Id == allele).Sum(a => a.Copies);
+            Assert.That(Total(moved), Is.EqualTo(Total(baseline)));
+        }
+        foreach (var h in moved.Ecology.Ecosystem.Habitats)
+            Assert.That(h.Stocks, Is.EqualTo(baseline.Ecology.Ecosystem.Habitats.Single(x => x.Id == h.Id).Stocks));
+        GeneticEcosystemSystem.Validate(moved, 1);
+    }
+
+    [Test]
+    public void MigrationCanColonizeAnEmptyHabitat()
+    {
+        var initial = Example();
+        var ecology = initial.Ecology.Ecosystem with { Habitats = new[]
+        {
+            initial.Ecology.Ecosystem.Habitats[0],
+            initial.Ecology.Ecosystem.Habitats[1] with { Populations = Array.Empty<LocalPopulation>() }
+        } };
+        var registry = LineageHistory.Create(ecology, new[] { new LineageIdentity("la", "a") });
+        var pool = initial.Genetics.Pools.Single();
+        var empty = pool.Habitats[1] with { Population = 0, Loci = new[]
+        {
+            new GeneticLocus("L", new[] { new AlleleCount("A", 0), new AlleleCount("B", 0) })
+        } };
+        initial = initial with
+        {
+            Ecology = new LineageEcosystemState(ecology, registry),
+            Genetics = initial.Genetics with { Pools = new[] { pool with { Habitats = new[] { pool.Habitats[0], empty } } } }
+        };
+        var next = Runner(WithMigration(initial)).Advance();
+        Assert.That(next.Genetics.Pools.Single().Habitats.Single(h => h.HabitatId == "south").Population, Is.EqualTo(2));
+        GeneticEcosystemSystem.Validate(next, 1);
+    }
+
+    [Test]
+    public void MigrationPrecedesRequestedSplit()
+    {
+        var initial = WithMigration(Example()) with { PendingSplits = new[]
+        {
+            new SpeciationRequest("a", "b", "lb", new[] { new SplitPopulation("south", 5) })
+        } };
+        var next = Runner(initial).Advance();
+        Assert.That(next.Genetics.Pools.Single(p => p.SpeciesId == "b").Habitats
+            .Single(h => h.HabitatId == "south").Population, Is.EqualTo(5));
+        Assert.That(next.Migrations!.Count, Is.EqualTo(1));
+        Assert.That(next.Splits.Count, Is.EqualTo(1));
+        GeneticEcosystemSystem.Validate(next, 1);
+    }
+
+    [Test]
+    public void InvalidMigrationRollsBackRandomAndState()
+    {
+        var initial = Example() with { PendingMigrations = new[] { new MigrationRequest("a", "north", "south", 7) } };
+        var runner = Runner(initial);
+        var checkpoint = runner.CaptureRandomState();
+        Assert.Throws<ArgumentException>(() => runner.Advance());
+        Assert.That(runner.State, Is.SameAs(initial));
+        Assert.That(runner.CaptureRandomState(), Is.EqualTo(checkpoint));
+    }
+
+    [Test]
+    public void PendingMigrationReplaysFromSnapshot()
+    {
+        var runner = Runner(WithMigration(Example()));
+        var bytes = SnapshotSerializer.Serialize("genetic-ecosystem", runner.Tick, 42,
+            runner.RandomAlgorithmId, runner.CaptureRandomState(), runner.State);
+        var snapshot = SnapshotSerializer.Deserialize<GeneticEcosystemState>(bytes);
+        var restored = new SimulationRunner<GeneticEcosystemState>(snapshot.State, snapshot.Seed,
+            new[] { new GeneticEcosystemSystem() }, snapshot.Tick, snapshot.RandomAlgorithmId, snapshot.RandomCheckpoint);
+        Assert.That(JsonSerializer.Serialize(restored.Advance()), Is.EqualTo(JsonSerializer.Serialize(runner.Advance())));
+        Assert.That(restored.CaptureRandomState(), Is.EqualTo(runner.CaptureRandomState()));
+    }
 }

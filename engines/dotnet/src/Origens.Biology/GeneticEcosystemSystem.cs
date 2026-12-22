@@ -8,10 +8,11 @@ public sealed record SpeciationRequest(string ParentSpeciesId, string ChildSpeci
 public sealed record SpeciationRecord(ulong Tick, string ParentSpeciesId, string ChildSpeciesId,
     string ChildLineageId, IReadOnlyList<SplitPopulation> Populations);
 public sealed record GeneticEcosystemState(LineageEcosystemState Ecology, GeneticRegistry Genetics,
-    IReadOnlyList<SpeciationRequest> PendingSplits, IReadOnlyList<SpeciationRecord> Splits);
+    IReadOnlyList<SpeciationRequest> PendingSplits, IReadOnlyList<SpeciationRecord> Splits,
+    IReadOnlyList<MigrationRequest>? PendingMigrations = null, IReadOnlyList<MigrationRecord>? Migrations = null);
 
 /// <summary>Advances ecology, lineage history and aggregate genetics as one transition.</summary>
-public sealed class GeneticEcosystemSystem : ISimulationSystem<GeneticEcosystemState>
+public sealed partial class GeneticEcosystemSystem : ISimulationSystem<GeneticEcosystemState>
 {
     private readonly LineageEcosystemSystem _ecology = new();
     public string Id => "ecosystem.genetics";
@@ -27,8 +28,11 @@ public sealed class GeneticEcosystemSystem : ISimulationSystem<GeneticEcosystemS
         var ecology = _ecology.Step(state.Ecology, context);
         var genetics = GeneticDynamics.Advance(state.Genetics, state.Ecology.Ecosystem,
             ecology.Ecosystem, context.Tick, context.Random);
-        var next = new GeneticEcosystemState(ecology, genetics, Array.Empty<SpeciationRequest>(), state.Splits);
+        var next = new GeneticEcosystemState(ecology, genetics, Array.Empty<SpeciationRequest>(), state.Splits,
+            Array.Empty<MigrationRequest>(), state.Migrations ?? Array.Empty<MigrationRecord>());
         var tick = checked(context.Tick + 1);
+        foreach (var request in state.PendingMigrations ?? Array.Empty<MigrationRequest>())
+            next = ApplyMigration(next, request, tick, context.Random);
         foreach (var request in state.PendingSplits)
             next = ApplySplit(next, request, tick, context.Random);
         Validate(next, tick);
@@ -45,6 +49,7 @@ public sealed class GeneticEcosystemSystem : ISimulationSystem<GeneticEcosystemS
         GeneticDynamics.Validate(state.Genetics, state.Ecology.Ecosystem, tick);
         var bySpecies = state.Ecology.Registry.Lineages.ToDictionary(r => r.Identity.SpeciesId, StringComparer.Ordinal);
         var habitats = state.Ecology.Ecosystem.Habitats.Select(h => h.Id).ToHashSet(StringComparer.Ordinal);
+        ValidateMigrations(state.Migrations ?? Array.Empty<MigrationRecord>(), bySpecies.Keys.ToHashSet(StringComparer.Ordinal), habitats, tick);
         var children = new HashSet<string>(StringComparer.Ordinal);
         foreach (var split in state.Splits)
         {

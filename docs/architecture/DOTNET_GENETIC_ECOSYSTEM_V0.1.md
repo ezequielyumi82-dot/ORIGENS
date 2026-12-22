@@ -9,8 +9,9 @@ GeneticEcosystemSystem coordena a ecologia, o registro de linhagens e os pools g
 1. Validar identidades, ticks, populações e contagens alélicas.
 2. Avançar recursos e populações e atualizar o histórico de extinções.
 3. Amostrar os pools para as populações finais. A aptidão alélica relativa tem valor padrão 1. A mutação pode trocar uma cópia por outro alelo já declarado.
-4. Processar solicitações explícitas de divisão na ordem fornecida, após a transição genética. As solicitações são consumidas no tick.
-5. Validar novamente o estado integrado.
+4. Processar migrações explícitas na ordem fornecida, transferindo indivíduos e cópias sem reposição.
+5. Processar solicitações explícitas de divisão na ordem fornecida. As solicitações são consumidas no tick.
+6. Validar novamente o estado integrado.
 
 As cópias são amostradas independentemente por locus. A divisão usa amostragem sem reposição e conserva cada alelo por habitat e locus. A espécie descendente herda os parâmetros demográficos e genéticos da ancestral. Os estoques permanecem únicos e os eventos de divisão registram as transferências.
 
@@ -20,7 +21,7 @@ Cada espécie possui um pool e cada pool contém todos os habitats. As contagens
 
 Uma divisão exige IDs novos e uma distribuição positiva que respeite a população ancestral após o tick. A divisão total pode extinguir a linhagem ancestral. Os diagnósticos de recursos e demografia descrevem a etapa anterior à divisão.
 
-A implementação não detecta isolamento automaticamente. A amostragem por cópia tem custo linear no número de cópias e requer avaliação de desempenho para populações grandes. O modelo não representa genótipos individuais, ligação ou recombinação. Migração e fluxo gênico permanecem pendentes. As hipóteses são experimentais e precisam de calibração científica.
+A implementação não detecta isolamento automaticamente. A amostragem por cópia tem custo linear no número de cópias e requer avaliação de desempenho para populações grandes. O modelo não representa genótipos individuais, ligação ou recombinação. A migração é fornecida por solicitações explícitas e registrada no histórico. A escolha automática de rotas e taxas permanece pendente. As hipóteses são experimentais e precisam de calibração científica.
 
 ## Persistência
 
