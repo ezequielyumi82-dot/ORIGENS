@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito para a baseline .NET reconstruída em 21/12/2026.
+Aceito para a baseline .NET reconstruída em 22/12/2026.
 
 ## Contexto
 

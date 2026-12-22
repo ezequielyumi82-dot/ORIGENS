@@ -2,7 +2,7 @@
 
 ## Estado e integração
 
-GeneticEcosystemSystem coordena a ecologia, o registro de linhagens e os pools genéticos no mesmo tick. O registro genético schema 1 armazena uma cópia diploide agregada por espécie, habitat e locus. Cada locus contém contagens inteiras de alelos declarados.
+GeneticEcosystemSystem coordena a ecologia, o registro de linhagens e os pools genéticos no mesmo tick. O registro genético schema 1 armazena contagens diploides agregadas por espécie, habitat e locus. Cada locus contém contagens inteiras de alelos declarados.
 
 ## Transição
 

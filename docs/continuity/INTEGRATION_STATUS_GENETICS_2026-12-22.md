@@ -16,3 +16,9 @@ O contrato está em DOTNET_GENETIC_ECOSYSTEM_V0.1.md e a decisão em ADR-018.
 - Medir desempenho para populações grandes e validar replay multiplataforma.
 - Comparar resultados com o protótipo e calibrar os parâmetros.
 - Manter o PR em rascunho até autorização explícita de merge.
+
+## Validação concluída
+
+- [CI .NET 8](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/51193343655) aprovou restore, build Release com 0 avisos e 0 erros e 41 testes NUnit.
+- [CI JavaScript](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/51193343908) concluiu com sucesso.
+- A validação .NET ocorreu no GitHub Actions.
