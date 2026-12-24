@@ -278,4 +278,108 @@ public sealed class GeneticEcosystemTests
         Assert.That(JsonSerializer.Serialize(restored.Advance()), Is.EqualTo(JsonSerializer.Serialize(runner.Advance())));
         Assert.That(restored.CaptureRandomState(), Is.EqualTo(runner.CaptureRandomState()));
     }
+
+    private static IsolationObservation Observation(double divergence = 0.5) =>
+        new("la", divergence, 2, new[] { new SplitPopulation("north", 2) });
+
+    private static GeneticEcosystemState WithIsolation(GeneticEcosystemState state,
+        ulong minTicks = 2, IsolationObservation? observation = null) => state with
+    {
+        Isolation = new IsolationState(1, new IsolationPolicy(0.5, 2, minTicks),
+            Array.Empty<IsolationCounter>(), observation is null ? Array.Empty<IsolationObservation>() : new[] { observation },
+            Array.Empty<IsolationDecision>())
+    };
+
+    [Test]
+    public void RepeatedQualifiedObservationsCreateDeterministicDescendant()
+    {
+        var system = new GeneticEcosystemSystem();
+        var random = new DeterministicRandom(42);
+        var state = WithIsolation(Example(), observation: Observation());
+        state = system.Step(state, new SimulationContext(0, random));
+        Assert.That(state.Splits, Is.Empty);
+        Assert.That(state.Isolation!.Counters.Single().ConsecutiveTicks, Is.EqualTo(1UL));
+        state = state with { Isolation = state.Isolation with { Pending = new[] { Observation() } } };
+        state = system.Step(state, new SimulationContext(1, random));
+        Assert.That(state.Splits.Count, Is.EqualTo(1));
+        Assert.That(state.Isolation!.Decisions.Count, Is.EqualTo(1));
+        Assert.That(state.Isolation.Decisions[0].ChildSpeciesId, Is.EqualTo(state.Splits[0].ChildSpeciesId));
+        GeneticEcosystemSystem.Validate(state, 2);
+
+        var replay = new GeneticEcosystemSystem();
+        var replayRandom = new DeterministicRandom(42);
+        var replayState = WithIsolation(Example(), observation: Observation());
+        replayState = replay.Step(replayState, new SimulationContext(0, replayRandom));
+        replayState = replay.Step(replayState with
+        {
+            Isolation = replayState.Isolation! with { Pending = new[] { Observation() } }
+        }, new SimulationContext(1, replayRandom));
+        Assert.That(JsonSerializer.Serialize(replayState), Is.EqualTo(JsonSerializer.Serialize(state)));
+        Assert.That(replayRandom.Capture(), Is.EqualTo(random.Capture()));
+    }
+
+    [Test]
+    public void MissingOrSubthresholdEvidenceResetsConsecutiveTicks()
+    {
+        var system = new GeneticEcosystemSystem();
+        var random = new DeterministicRandom(42);
+        var state = system.Step(WithIsolation(Example(), observation: Observation()), new SimulationContext(0, random));
+        state = system.Step(state, new SimulationContext(1, random));
+        Assert.That(state.Isolation!.Counters, Is.Empty);
+        state = system.Step(state with { Isolation = state.Isolation with { Pending = new[] { Observation() } } },
+            new SimulationContext(2, random));
+        Assert.That(state.Splits, Is.Empty);
+        Assert.That(state.Isolation!.Counters.Single().ConsecutiveTicks, Is.EqualTo(1UL));
+        state = system.Step(state with { Isolation = state.Isolation with { Pending = new[] { Observation(0.49) } } },
+            new SimulationContext(3, random));
+        Assert.That(state.Isolation!.Counters, Is.Empty);
+    }
+
+    [Test]
+    public void OneTickPolicySplitsOnFirstQualifiedObservation()
+    {
+        var state = WithIsolation(Example(), 1, Observation());
+        var next = Runner(state).Advance();
+        Assert.That(next.Splits.Count, Is.EqualTo(1));
+        Assert.That(next.Isolation!.Counters, Is.Empty);
+    }
+
+    [Test]
+    public void InvalidIsolationEvidenceRollsBackTheRunner()
+    {
+        var state = WithIsolation(Example(), observation: Observation(1.2));
+        var runner = Runner(state);
+        var checkpoint = runner.CaptureRandomState();
+        Assert.Throws<ArgumentException>(() => runner.Advance());
+        Assert.That(runner.Tick, Is.Zero);
+        Assert.That(runner.State, Is.SameAs(state));
+        Assert.That(runner.CaptureRandomState(), Is.EqualTo(checkpoint));
+    }
+
+    [Test]
+    public void PendingIsolationEvidenceReplaysFromSnapshot()
+    {
+        var state = WithIsolation(Example(), 1, Observation());
+        var runner = Runner(state);
+        var bytes = SnapshotSerializer.Serialize("genetic-ecosystem", runner.Tick, 42,
+            runner.RandomAlgorithmId, runner.CaptureRandomState(), runner.State);
+        var snapshot = SnapshotSerializer.Deserialize<GeneticEcosystemState>(bytes);
+        var restored = new SimulationRunner<GeneticEcosystemState>(snapshot.State, snapshot.Seed,
+            new[] { new GeneticEcosystemSystem() }, snapshot.Tick, snapshot.RandomAlgorithmId, snapshot.RandomCheckpoint);
+        Assert.That(JsonSerializer.Serialize(restored.Advance()), Is.EqualTo(JsonSerializer.Serialize(runner.Advance())));
+        Assert.That(restored.CaptureRandomState(), Is.EqualTo(runner.CaptureRandomState()));
+    }
+
+    [Test]
+    public void PrototypeIsolationDefaultsRemainExplicitlyConfigurable()
+    {
+        Assert.That(IsolationPolicy.PrototypeDefaults.MinDivergence, Is.EqualTo(0.25));
+        Assert.That(IsolationPolicy.PrototypeDefaults.MinPopulation, Is.EqualTo(10));
+        Assert.That(IsolationPolicy.PrototypeDefaults.MinConsecutiveTicks, Is.EqualTo(3UL));
+        var custom = new IsolationPolicy(0.6, 2, 1);
+        var state = Example() with { Isolation = new IsolationState(1, custom,
+            Array.Empty<IsolationCounter>(), new[] { Observation(0.6) }, Array.Empty<IsolationDecision>()) };
+        var next = Runner(state).Advance();
+        Assert.That(next.Splits.Count, Is.EqualTo(1));
+    }
 }

@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito para a baseline .NET reconstruída em 22/12/2026.
+Aceito para a baseline .NET reconstruída em 24/12/2026.
 
 ## Contexto
 
@@ -14,4 +14,4 @@ Integrar pools diploides agregados por espécie e habitat. O sistema usa o RNG d
 
 ## Consequências
 
-O modelo mantém contagens verificáveis e permite replay no mesmo ambiente. O custo da amostragem cresce com a população. A divisão exige uma solicitação externa. Migrações explícitas conservam cópias entre habitats antes das divisões. A detecção de isolamento, calibração e equivalência numérica com JavaScript permanecem abertas.
+O modelo mantém contagens verificáveis e permite replay no mesmo ambiente. O custo da amostragem cresce com a população. A divisão exige uma solicitação externa. Migrações explícitas conservam cópias entre habitats antes das divisões. A avaliação de isolamento recebe observações externas. Os limiares e as observações não são inferências científicas automáticas. Calibração e equivalência numérica com JavaScript permanecem abertas.

@@ -21,7 +21,7 @@ Cada espécie possui um pool e cada pool contém todos os habitats. As contagens
 
 Uma divisão exige IDs novos e uma distribuição positiva que respeite a população ancestral após o tick. A divisão total pode extinguir a linhagem ancestral. Os diagnósticos de recursos e demografia descrevem a etapa anterior à divisão.
 
-A implementação não detecta isolamento automaticamente. A amostragem por cópia tem custo linear no número de cópias e requer avaliação de desempenho para populações grandes. O modelo não representa genótipos individuais, ligação ou recombinação. A migração é fornecida por solicitações explícitas e registrada no histórico. A escolha automática de rotas e taxas permanece pendente. As hipóteses são experimentais e precisam de calibração científica.
+Uma política opcional acumula observações consecutivas e dispara a divisão quando os limiares são atendidos. Divergência, tamanho da população isolada e distribuição candidata são fornecidos pelo chamador. Os valores padrão seguem o protótipo experimental e não são calibrados. A amostragem por cópia tem custo linear no número de cópias e requer avaliação de desempenho para populações grandes. O modelo não representa genótipos individuais, ligação ou recombinação. A migração é fornecida por solicitações explícitas e registrada no histórico. A escolha automática de rotas e taxas permanece pendente. As hipóteses são experimentais e precisam de calibração científica.
 
 ## Persistência
 
