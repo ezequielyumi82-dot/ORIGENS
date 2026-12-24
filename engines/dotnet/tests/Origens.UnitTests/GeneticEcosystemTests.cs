@@ -303,7 +303,7 @@ public sealed class GeneticEcosystemTests
         state = system.Step(state, new SimulationContext(1, random));
         Assert.That(state.Splits.Count, Is.EqualTo(1));
         Assert.That(state.Isolation!.Decisions.Count, Is.EqualTo(1));
-        Assert.That(state.Isolation.Decisions[0].ChildSpeciesId, Is.EqualTo(state.Splits[0].ChildSpeciesId));
+        Assert.That(state.Isolation.Decisions[0].ChildLineageId, Is.EqualTo(state.Splits[0].ChildLineageId));
         GeneticEcosystemSystem.Validate(state, 2);
 
         var replay = new GeneticEcosystemSystem();
