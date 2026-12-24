@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Origens.Abstractions\Origens.Abstractions.csproj" />
+    <ProjectReference Include="..\Origens.Core\Origens.Core.csproj" />
+    <ProjectReference Include="..\Origens.Biology\Origens.Biology.csproj" />
+    <ProjectReference Include="..\Origens.Persistence\Origens.Persistence.csproj" />
+  </ItemGroup>
+</Project>
