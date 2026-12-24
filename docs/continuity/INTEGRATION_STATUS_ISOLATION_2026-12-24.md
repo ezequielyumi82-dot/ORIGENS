@@ -12,3 +12,8 @@ O estado opcional IsolationState registra política, observações pendentes, co
 
 Divergência genética, população isolada e distribuição candidata são informadas pelo chamador. O sistema não infere isolamento biológico a partir dos pools agregados. Permanecem pendentes calibração, desempenho para populações grandes e replay multiplataforma.
 
+## Validação
+
+- [CI .NET 8](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/51615772094) aprovou restore, build Release com 0 avisos e 0 erros e 47 testes NUnit.
+- [CI JavaScript](https://github.com/ezequielyumi82-dot/ORIGENS/actions/runs/51615772102) concluiu com sucesso.
+- A validação .NET foi executada no GitHub Actions.
